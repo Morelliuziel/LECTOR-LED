@@ -2,7 +2,6 @@ package com.laserfachadas.ui
 
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -31,13 +30,14 @@ class DetailActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        repo = ProjectRepository(this)
+        repo = ProjectRepository(applicationContext)
         try {
             project = repo.find(intent.getStringExtra("id") ?: error("Falta identificador"))
             photo = repo.image(project)
         } catch (error: Exception) {
             Ui.toast(this, "No se pudo abrir el proyecto: ${error.localizedMessage}")
-            finish(); return
+            finish()
+            return
         }
         render()
     }
@@ -72,8 +72,11 @@ class DetailActivity : ComponentActivity() {
         panel.addView(save, Ui.pad(this, 15))
         panel.addView(imageExport, Ui.pad(this, 8))
         panel.addView(pdfExport, Ui.pad(this, 8))
-        root.addView(ScrollView(this).apply { fillViewport = true; addView(panel) },
-            LinearLayout.LayoutParams(-1, 0, 1f))
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            addView(panel)
+        }
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
         if (project.points.isNotEmpty()) select(0)
         else setInputsEnabled(false)
@@ -121,12 +124,13 @@ class DetailActivity : ComponentActivity() {
         imageExport.isEnabled = false
         pdfExport.isEnabled = false
         setInputsEnabled(false)
+        val appCtx = applicationContext
         Thread {
             val result = runCatching {
                 repo.update(project)
                 when (export) {
-                    "image" -> ProjectExporter.saveMarkedImage(this, project, photo)
-                    "pdf" -> ProjectExporter.savePdf(this, project, photo)
+                    "image" -> ProjectExporter.saveMarkedImage(appCtx, project, photo)
+                    "pdf" -> ProjectExporter.savePdf(appCtx, project, photo)
                     else -> "Cambios guardados"
                 }
             }
@@ -138,7 +142,9 @@ class DetailActivity : ComponentActivity() {
                 setInputsEnabled(selected >= 0)
                 result.onSuccess { path -> Ui.toast(this, if (export == null) path else "Archivo guardado en $path") }
                     .onFailure { Ui.toast(this, "Error: ${it.localizedMessage}") }
-                if (selected >= 0) title.text = "Punto ${selected + 1} · ${project.points[selected].problem}"
+                if (selected in project.points.indices) {
+                    title.text = "Punto ${selected + 1} · ${project.points[selected].problem}"
+                }
             }
         }.start()
     }

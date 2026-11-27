@@ -26,7 +26,10 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent(this, GalleryActivity::class.java))
         }, Ui.pad(this))
         body.addView(Ui.subtitle(this, "Abrí las fotos, tocá un punto para editar su ficha y exportá imagen o PDF."))
-        val scroll = ScrollView(this).apply { fillViewport = true; addView(body) }
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            addView(body)
+        }
         container.addView(scroll)
         setContentView(container)
     }

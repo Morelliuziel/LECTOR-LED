@@ -141,7 +141,7 @@ object ProjectExporter {
                 p.isFilterBitmap = true
                 canvas.drawBitmap(image, null, rect, p)
                 MarkerRenderer.drawAt(canvas, project.points.map { pt ->
-                    Pair(rect.left + pt.x * rect.width(), rect.top + pt.y * rect.height())
+                    Pair(rect.left + pt.marker.x * rect.width(), rect.top + pt.marker.y * rect.height())
                 }, 9f, 11f)
                 divider(429f)
                 y = 451f

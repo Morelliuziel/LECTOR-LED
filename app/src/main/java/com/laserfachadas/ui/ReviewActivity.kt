@@ -2,7 +2,6 @@ package com.laserfachadas.ui
 
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -29,10 +28,16 @@ class ReviewActivity : ComponentActivity() {
         photoFile = File(path)
         if (!photoFile.exists() || photoFile.parentFile?.canonicalFile != cacheDir.canonicalFile) {
             Ui.toast(this, "Captura temporal no encontrada")
-            finish(); return
+            finish()
+            return
         }
-        try { bitmap = ProjectRepository.decodeCapturedPhoto(photoFile) }
-        catch (err: Exception) { Ui.toast(this, "Foto ilegible: ${err.message}"); finish(); return }
+        try {
+            bitmap = ProjectRepository.decodeCapturedPhoto(photoFile)
+        } catch (err: Exception) {
+            Ui.toast(this, "Foto ilegible: ${err.message}")
+            finish()
+            return
+        }
         val coords = intent.getFloatArrayExtra("points") ?: FloatArray(0)
         for (i in 0 until coords.size / 2) {
             points.add(InspectionPoint(i + 1, Marker(coords[i * 2], coords[i * 2 + 1])))
@@ -73,7 +78,10 @@ class ReviewActivity : ComponentActivity() {
         }
         saveButton = Ui.button(this, "Guardar captura y fichas") { saveProject() }
         form.addView(saveButton, Ui.pad(this, 22))
-        val scroll = ScrollView(this).apply { fillViewport = true; addView(form) }
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            addView(form)
+        }
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
     }
@@ -101,8 +109,9 @@ class ReviewActivity : ComponentActivity() {
             return
         }
         saveButton.isEnabled = false
+        val appCtx = applicationContext
         Thread {
-            val outcome = runCatching { ProjectRepository(this).create(name, points, bitmap) }
+            val outcome = runCatching { ProjectRepository(appCtx).create(name, points, bitmap) }
             runOnUiThread {
                 outcome.onSuccess {
                     photoFile.delete()
