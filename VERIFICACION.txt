@@ -1,0 +1,19 @@
+LASER FACHADAS - REPORTE DE VERIFICACION LOCAL
+
+[OK] Todas las fuentes Kotlin presentes y sin bloques TODO/FIXME.
+[OK] XML del manifest, tema e icono estructuralmente válidos.
+[OK] Detección de destello sintético rojo en cuadros YUV_420_888.
+[OK] Un solo registro ante movimiento continuo de láser (anti-estela).
+[OK] Rearmado tras dos cuadros sin el láser.
+[OK] Conversión coordenadas de sensor 0/90/180/270 grados.
+[OK] El bootstrapper Gradle (JAR) compila con Java 21.
+[OK] El script gradlew delega argumentos al Gradle presente en cache (prueba mock).
+[OK] Análisis gramatical del código Kotlin con kotlinc 1.9 sin errores de sintaxis.
+
+[NO PROBADO] Compilación completa de Gradle/Android SDK: NO disponibles localmente.
+[NO PROBADO] Instalación y ejecución en dispositivo físico/emulador.
+[NO PROBADO] Alineación de marcadores entre sensor, PreviewView y JPG en hardware real.
+[NO PROBADO] Latencia y tasa de detección con un puntero real.
+[NO PROBADO] Salida MediaStore en dispositivo real y renderización visual del PDF.
+
+No hay APK compilado en este paquete. El ZIP es el proyecto fuente completo.

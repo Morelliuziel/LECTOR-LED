@@ -1,0 +1,31 @@
+ENTREGA: PROYECTO COMPLETO ANDROID EN KOTLIN
+
+app/build.gradle.kts                     Configuración Android + dependencias
+app/src/main/AndroidManifest.xml         Actividades, permiso de cámara
+app/src/main/res/values/styles.xml       Tema
+app/src/main/res/drawable/ic_launcher.xml Icono
+app/src/main/java/com/laserfachadas/core/Models.kt                   Modelos y JSON
+app/src/main/java/com/laserfachadas/data/ProjectRepository.kt        Repositorio privado
+app/src/main/java/com/laserfachadas/vision/LaserDetector.kt          Detector YUV
+app/src/main/java/com/laserfachadas/ui/MainActivity.kt               Inicio
+app/src/main/java/com/laserfachadas/ui/CaptureActivity.kt            Cámara en tiempo real
+app/src/main/java/com/laserfachadas/ui/ReviewActivity.kt             Pantalla dividida
+app/src/main/java/com/laserfachadas/ui/GalleryActivity.kt            Galería
+app/src/main/java/com/laserfachadas/ui/DetailActivity.kt             Visor y edición
+app/src/main/java/com/laserfachadas/ui/ImageBoardView.kt             Imagen interactiva
+app/src/main/java/com/laserfachadas/ui/MarkerRenderer.kt             Diana y numeración
+app/src/main/java/com/laserfachadas/ui/MarkerOverlayView.kt          Overlay de captura
+app/src/main/java/com/laserfachadas/ui/Ui.kt                         Elementos comunes
+app/src/main/java/com/laserfachadas/export/ProjectExporter.kt       JPEG / PDF
+build.gradle.kts                          Plugin Android/Kotlin
+settings.gradle.kts                       Repositorios
+.gitignore                              Archivos que se omiten de Git
+gradle/wrapper/gradle-wrapper.properties   Distribución Gradle + hash
+gradle/wrapper/gradle-wrapper.jar          Bootstrapper Java de Gradle
+ gradle/wrapper/GradleWrapperMain.java     Fuente auditable del bootstrapper
+gradlew / gradlew.bat                      Compilación CLI
+README.md                                  Manual técnico y prueba
+ tools/smoke-test-laser.sh                 Prueba aislada detector
+ tools/smoke/*.kt                          Datos sintéticos y mocks de prueba
+
+No se incluye un APK ni una certificación de compilación en Android.
